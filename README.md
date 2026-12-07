@@ -1,29 +1,75 @@
 # YOLO11m 기반 불꽃 탐지 강화학습
 
-고정된 YOLO11m의 불꽃 검출 결과를 바탕으로 정지 이미지의 확대 검사와 최종 판정을 학습합니다. DQN Dense, DQN Sparse, PPO Dense, A2C Dense를 동일한 데이터, 탐지기, 시드 27, 32,768 환경 스텝으로 비교했습니다.
+## 초록 (Abstract)
 
-## 제출 자료
+이 프로젝트는 YOLO11 기반 화재 탐지 연구를 확장한 고급강화학습 기말 과제입니다. FASDD_CV로 미세조정한 YOLO11m의 가중치를 고정하고, 정지 이미지에서 어느 영역을 추가로 확대할지와 언제 불꽃 유무를 판정할지를 강화학습으로 학습했습니다. DQN Dense, DQN Sparse, PPO Dense, A2C Dense를 비교하고, 같은 YOLO11m으로 전체 이미지를 한 번 검사하는 방식을 베이스라인으로 두었습니다. FASDD_CV 테스트 이미지 15,884장에서 베이스라인의 이미지 성공률은 **95.69%**, 균형 성공률은 **95.74%**로 가장 높았습니다. DQN의 Dense 조건은 Sparse 조건과 거의 같은 균형 성공률을 유지하면서 평균 확대 횟수를 **약 86%** 줄였습니다.
 
-- [한 페이지 보고서](docs/고급강화학습_기말과제_보고서.docx)와 [AI 활용 대화 기록](docs/AI_활용_대화기록.json)
-- [검증 결과 및 네 정책 체크포인트 경로](results/full/validation_comparison_seed27.json)
-- [독립 테스트 성능과 해석](results/full/test_comparison_seed27.json) 및 [성능 비교 그래프](results/full/test_comparison_seed27.png)
-- `outputs/full/`의 정책별 `best.zip`, `last.zip`, 학습 곡선, 검증 지표 및 설정
-- `results/full/`의 실험별 전체 테스트 집계와 이미지별 `predictions.csv`
+## 1. 데이터와 YOLO11m 학습
 
-## 데이터와 실행 환경
+MS COCO로 사전 학습된 Ultralytics `yolo11m.pt`를 FASDD_CV로 200 epoch 동안 지도 미세조정했습니다. `train`으로 가중치를 업데이트하고 매 epoch가 끝날 때 `val`로 검증했습니다. 검증 mAP50–95가 **53.241%**로 가장 높았던 **104번째 epoch**의 `best.pt`를 이 저장소의 `yolo11m_fasdd_best.pt`로 사용했습니다. YOLO 체크포인트는 `fire`와 `smoke`를 구분하고, 아래 강화학습 실험과 테스트는 `fire` 클래스만 대상으로 합니다. [Ultralytics YOLO11](https://docs.ultralytics.com/models/yolo11) · [베이스라인 학습 기록](weights/README.md)
 
-공식 FASDD_CV 아카이브를 풀어 `data/FASDD_CV`에 배치합니다. `images`, `annotations/YOLO_CV/labels`, 해당 폴더의 `train.txt`, `val.txt`, `test.txt`가 필요합니다. 테스트 분할 15,884장의 이미지 순서는 원본 목록을 사용합니다. [Science Data Bank 공식 배포](https://doi.org/10.57760/sciencedb.j00104.00103) · [FASDD 원 논문](https://doi.org/10.1080/10095020.2024.2347922)
+| FASDD_CV 공식 분할 | 이미지 수 | 사용 목적 |
+| --- | ---: | --- |
+| `train` | 47,660 | YOLO 가중치와 강화학습 정책 학습 |
+| `val` | 31,770 | YOLO `best.pt` 및 실험군별 정책 `best.zip` 선택 |
+| `test` | 15,884 | 베이스라인과 네 정책의 최종 비교 |
 
-탐지기는 `weights/yolo11m_fasdd_best.pt`를 사용합니다. 학습에는 두 클래스를 가진 기존 모델을 로드하며, 강화학습 입력과 평가에는 `fire` 클래스 0만 사용합니다. [체크포인트 출처와 SHA-256](weights/README.md)
+전체 테스트에는 불꽃이 있는 이미지 5,449장과 불꽃이 없는 이미지 10,435장이 있습니다. [FASDD_CV 공식 배포](https://doi.org/10.57760/sciencedb.j00104.00103) · [FASDD 논문](https://doi.org/10.1080/10095020.2024.2347922)
 
-검증 환경은 Ubuntu 22.04 WSL2, Python 3.10.21, PyTorch 2.14.0+cu130, Gymnasium 1.3.0, Stable-Baselines3 2.9.0, Ultralytics 8.4.118입니다. 저장소 루트에서 실행합니다.
+## 2. 확대 검사 환경과 보상
+
+Gymnasium 사용자 정의 환경에서 이미지 한 장을 한 에피소드로 다뤘습니다. 정책은 YOLO가 전체 이미지에서 찾은 불꽃 후보의 신뢰도와 박스 좌표를 보고 시작합니다. 네 사분면 중 한 곳을 확대하거나, 불꽃 있음·없음 중 하나를 최종 선택합니다. 확대는 최대 두 번이며, 지금까지 본 영역에서 신뢰도가 가장 높은 유효 후보 박스를 대표 박스로 유지합니다. 두 번 검사한 뒤 또 확대를 요청하면 대표 박스의 신뢰도 `0.25`를 기준으로 자동 판정합니다.
+
+YOLO의 전체 이미지와 네 사분면 예측은 미리 계산해 캐시에 저장했습니다. 정책은 실제로 고른 영역의 결과만 관측합니다. YOLO 가중치는 고정하고 확대 검사와 최종 판정을 담당하는 정책만 학습했습니다. 정답 박스는 보상과 평가 점수 계산에 사용했습니다. [환경 구현](scripts/fire_inspection_env.py) · [탐지 캐시 구현](scripts/inspection_data.py)
+
+**Dense** 조건의 확대 보상은 `확대 후 IoU − 확대 전 IoU − 0.05`입니다. IoU는 예측 박스와 정답 박스의 교집합 넓이를 합집합 넓이로 나눈 값입니다. 예를 들어 한 번의 확대로 IoU가 `0.34`에서 `0.77`로 좋아지면 중간 보상은 `+0.38`입니다. 박스 품질이 그대로라면 확대 비용 `−0.05`를 받습니다. **Sparse** 조건에서는 매 확대의 중간 보상이 `0`입니다. 최종 보상은 두 조건에 동일하게 적용합니다.
+
+| 최종 판정 결과 | 보상 |
+| --- | ---: |
+| 불꽃 있음으로 판정하고 대표 박스의 정답 IoU가 `0.50` 이상 | +2 |
+| 불꽃 없는 이미지에 불꽃 없음으로 판정 | +1 |
+| 불꽃 없는 이미지에 불꽃 있음으로 판정 | −2 |
+| 불꽃을 놓치거나 제출한 박스의 정답 IoU가 `0.50` 미만 | −3 |
+
+## 3. 비교 실험과 학습 환경
+
+| 실험군 | 알고리즘 | 보상 |
+| --- | --- | --- |
+| DQN Dense | DQN | 확대 중간 보상 + 최종 보상 |
+| DQN Sparse | DQN | 최종 보상 |
+| PPO Dense | PPO | DQN Dense와 동일 |
+| A2C Dense | A2C | DQN Dense와 동일 |
+
+네 정책에 같은 YOLO 체크포인트, 데이터 분할, **시드 27**, 정책당 **32,768 환경 스텝**을 적용했습니다. `val`에서 8,192스텝마다 평가하여 균형 성공률이 가장 높은 정책을 저장했습니다. 동률이면 오경보율과 평균 확대 횟수가 더 낮은 정책을 차례로 우선했습니다. 베이스라인은 같은 YOLO11m을 전체 이미지에 한 번 적용하고, 불꽃 신뢰도 `0.25` 이상이면 불꽃 있음으로 판정합니다. [실험 설정](config/experiments.json) · [검증 결과와 체크포인트](results/full/validation_comparison_seed27.json)
+
+**강화학습 실행 환경**은 Windows의 WSL2 Ubuntu 22.04에서 실행한 `advanced-rl` Python 가상환경입니다. Python 3.10.21, PyTorch 2.14.0+cu130, Gymnasium 1.3.0, Stable-Baselines3 2.9.0, Ultralytics 8.4.118을 사용했습니다. YOLO 예측은 CUDA GPU에서 FP16으로 계산하고, 강화학습의 MLP 정책은 CPU에서 학습했습니다.
+
+## 4. 테스트 성능과 학습 변화
+
+**이미지 성공률**은 불꽃 이미지를 `IoU ≥ 0.50`으로 찾은 경우와 불꽃 없는 이미지를 정상으로 판정한 경우를 합해 전체 이미지 수로 나눈 값입니다. **균형 성공률**은 불꽃 위치 검출률과 불꽃 없는 이미지의 정상 판정률(`1 − 오경보율`)을 같은 비중으로 평균한 값입니다. 기존 테스트의 YOLO 예측과 네 정책의 이미지별 결과를 원본 FASDD_CV 정답 라벨로 다시 채점했습니다. 불꽃 유무만 기준으로 계산한 베이스라인의 분류 정확도는 **96.90%**입니다. [재채점 결과](results/full/test_predictions_rescore_seed27.json) · [원 테스트 결과](results/full/test_comparison_seed27.json)
+
+| 평가 방식 | 이미지 성공률 | 불꽃 위치 검출률 | 오경보율 | 균형 성공률 | 기준 대비 균형 성공률 차이 | 평균 확대 횟수 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **YOLO11m 베이스라인** | 95.69% | 95.91% | 4.43% | 95.74% | 기준 | 0.000 |
+| DQN Dense | 95.13% | 95.82% | 5.23% | 95.29% | -0.45%p | 0.102 |
+| DQN Sparse | 95.11% | 95.89% | 5.30% | 95.29% | -0.45%p | 0.706 |
+| PPO Dense | 93.34% | 96.11% | 8.11% | 94.00% | -1.74%p | 0.000 |
+| A2C Dense | 93.37% | 96.11% | 8.06% | 94.02% | -1.72%p | 0.018 |
+
+![베이스라인과 네 강화학습 정책의 테스트 성능 비교](results/full/test_comparison_seed27.png)
+
+DQN Dense의 학습 초반 8,192스텝과 후반 8,192스텝을 비교하면 평균 에피소드 보상은 **0.254 → 1.130**, 평균 에피소드 길이는 **1.959 → 1.127스텝**, 학습 중 이미지 성공률은 **73.31% → 95.39%**로 바뀌었습니다. 확대 검사가 도움이 된 테스트 사례에서는 대표 박스 IoU가 **0.335 → 0.766**으로 개선됐습니다. [학습 및 검증 로그](outputs/full/) · [테스트 사례 지표](results/full/test_comparison_seed27.json)
+
+## 5. 재현 방법과 제출 자료
+
+공식 아카이브를 풀어 저장소 루트의 `data/FASDD_CV`에 배치합니다. `images`, `annotations/YOLO_CV/labels`, `annotations/YOLO_CV/{train,val,test}.txt`가 필요합니다. [데이터 배치 안내](data/README.md)
 
 ```bash
 python -m pip install -r requirements-ubuntu.txt
 python scripts/train.py --experiment dqn_dense --profile smoke
 ```
 
-전체 실험군을 처음부터 다시 학습하려면 같은 설정에서 `--profile full`을 사용합니다. 첫 실행이 만든 YOLO 캐시를 이후 실험이 공유합니다.
+전체 정책을 다시 학습하려면 아래 명령을 실행합니다. 첫 실험에서 생성한 YOLO 캐시는 이후 실험에서 공유합니다.
 
 ```bash
 for experiment in dqn_dense dqn_sparse ppo_dense a2c_dense; do
@@ -31,16 +77,16 @@ for experiment in dqn_dense dqn_sparse ppo_dense a2c_dense; do
 done
 ```
 
-제공된 네 `best.zip`을 같은 전체 테스트 세트로 다시 평가합니다. 새 비교 자료와 실행 로그는 `reproductions/`의 실행별 폴더에 저장됩니다.
+제공된 네 `best.zip`을 전체 테스트 세트로 다시 평가하려면 아래 명령을 실행합니다. 비교 자료와 실행 로그는 `reproductions/` 아래에 생성됩니다.
 
 ```bash
 python scripts/reproduce_test.py
 ```
 
-새로 학습한 정책은 학습 출력에 표시된 `best.zip`을 `python scripts/test.py --checkpoint <체크포인트>`에 입력해 평가합니다. 제출본의 실행 설정은 이 저장소의 상대 경로로 연결했으며, 기록된 성능 수치와 모델 파일은 원 실험 결과를 보존합니다.
+[한 페이지 보고서](docs/고급강화학습_기말과제_보고서.docx) · [AI 활용 대화 기록](docs/AI_활용_대화기록.json) · [과제 안내 및 설계 문서](docs/) · [모델 출처와 라이선스](weights/README.md)
 
-## 핵심 결과
+## 결론
 
-두 DQN의 테스트 균형 성공률은 약 95.29%였습니다. Dense 조건은 Sparse 조건보다 평균 확대 횟수를 약 86% 줄였습니다. 같은 YOLO를 전체 사진에 한 번 적용한 기준은 균형 성공률 95.74%, 오경보율 4.43%를 기록했습니다.
+전체 이미지 YOLO11m 베이스라인이 **이미지 성공률 95.69%, 균형 성공률 95.74%, 오경보율 4.43%**로 이번 실험에서 가장 좋은 종합 성능을 보였습니다. PPO Dense와 A2C Dense는 불꽃 위치 검출률을 각각 **0.20%p** 높였지만, 오경보율도 각각 **3.68%p**, **3.63%p** 늘었습니다.
 
-데이터 원본은 배포처에서 받고, 원 배포처의 자료 이용 조건을 따릅니다. Ultralytics 모델의 출처와 라이선스 안내는 `weights/README.md`에 기록했습니다.
+강화학습 정책 중 이미지 성공률은 **DQN Dense(95.13%)**, 균형 성공률은 **DQN Sparse(95.2948%)**가 가장 높았습니다. 두 DQN의 균형 성공률 차이는 **0.0032%p**였고, Dense 조건은 평균 확대 횟수를 **0.706회에서 0.102회**로 줄였습니다. 이번 단일 시드 실험이 보여준 Dense 보상의 효과는 확대 검사 횟수 감소입니다.

@@ -35,7 +35,7 @@ Ultralytics는 각 epoch의 검증 점수인 `fitness`를 기준으로 `best.pt`
 | 104 epoch · `best.pt` | 79.106% | 68.941% | 78.514% | **53.241%** |
 | 200 epoch · 마지막 학습 시점 | 77.016% | 68.477% | 73.472% | 48.398% |
 
-![YOLO11m의 1~200 epoch 학습·검증 손실 및 검증 탐지 지표](../baseline/yolo11m_fasdd_baseline_200epoch/results.png)
+![YOLO11m의 1~200 epoch 학습·검증 손실 및 검증 탐지 지표](./baseline/yolo11m_fasdd_baseline_200epoch/results.png)
 
 ## 강화학습에서 사용한 방식
 
@@ -45,6 +45,6 @@ SHA-256 `01d1d2e53b8844a9f6484c875090f613c349a12169d50c456764868147d5eef3`
 
 ## 실험 기록과 출처
 
-- [학습 기록 폴더](../baseline/yolo11m_fasdd_baseline_200epoch/)에 [전체 설정](.../yolo11m_fasdd_baseline_200epoch/args.yaml), [200 epoch 로그](../baseline/yolo11m_fasdd_baseline_200epoch/results.csv), [PR 곡선](../baseline/yolo11m_fasdd_baseline_200epoch/BoxPR_curve.png), [혼동 행렬](../baseline/yolo11m_fasdd_baseline_200epoch/confusion_matrix.png)과 학습·검증 배치 예시를 보관했습니다. 원본 실행 폴더의 `weights/`는 제외했으며, 실험에 사용한 `best.pt`는 이 문서 위의 체크포인트에서 받을 수 있습니다.
+- [학습 기록 폴더](./baseline/yolo11m_fasdd_baseline_200epoch/)에 [전체 설정](./baseline/yolo11m_fasdd_baseline_200epoch/args.yaml), [200 epoch 로그](./baseline/yolo11m_fasdd_baseline_200epoch/results.csv), [PR 곡선](./baseline/yolo11m_fasdd_baseline_200epoch/BoxPR_curve.png), [혼동 행렬](./baseline/yolo11m_fasdd_baseline_200epoch/confusion_matrix.png)과 학습·검증 배치 예시를 보관했습니다. 원본 실행 폴더의 `weights/`는 제외했으며, 실험에 사용한 `best.pt`는 이 문서 위의 체크포인트에서 받을 수 있습니다.
 - `train_batch*.jpg`와 `val_batch*.jpg`는 Ming Wang, Peng Yue, Liangcun Jiang, Dayu Yu, Tianyu Tuo, Jian Li의 FASDD_CV 이미지를 활용한 시각화입니다. Ultralytics가 이미지를 재배치하고 증강하거나 정답·예측 박스를 덧붙여 생성한 배치 예시이며, 이 시각화는 원 데이터와 같은 **CC BY-SA 4.0**으로 제공합니다. [Science Data Bank 원본](https://doi.org/10.57760/sciencedb.j00104.00103) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - YOLO 체크포인트 메타데이터의 라이선스 표기는 `AGPL-3.0`입니다. [Ultralytics 라이선스](https://www.ultralytics.com/license)
