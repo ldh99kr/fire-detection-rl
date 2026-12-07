@@ -90,7 +90,7 @@ for checkpoint in outputs/full/*/seed-27_*/best.zip; do
 done
 ```
 
-[한 페이지 보고서](docs/고급강화학습_기말과제_보고서.docx) · [AI 활용 대화 기록](docs/AI_활용_대화기록.json) · [과제 안내 및 설계 문서](docs/) · [모델 출처와 라이선스](weights/README.md)
+[AI 활용 대화 기록](docs/AI_활용_대화기록.json) · [과제 안내 및 설계 문서](docs/) · [모델 출처와 라이선스](weights/README.md)
 
 ## 결론
 
