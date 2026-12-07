@@ -1,0 +1,384 @@
+{
+  "stage": 6,
+  "protocol": {
+    "dataset": "FASDD_CV",
+    "split": "test",
+    "profile": "full",
+    "seed": 27,
+    "images": 15884,
+    "fire_images": 5449,
+    "nonfire_images": 10435,
+    "match_iou": 0.5,
+    "detector_sha256": "01d1d2e53b8844a9f6484c875090f613c349a12169d50c456764868147d5eef3",
+    "test_cache": "test-25a5978500c1e7f6.jsonl",
+    "detector_device": "0",
+    "target_localized_fire_rate": 0.85,
+    "target_false_alarm_rate_max": 0.05,
+    "balanced_success_definition": "(localized_fire_rate + 1 - false_alarm_rate) / 2"
+  },
+  "experiments": [
+    {
+      "experiment": "dqn_dense",
+      "checkpoint": "outputs/full/dqn_dense/seed-27_20261207T025156_415023Z/best.zip",
+      "validation_at_best_checkpoint": {
+        "step": 32768,
+        "images": 31770,
+        "fire_images": 10900,
+        "nonfire_images": 20870,
+        "localized_fire_images": 9500,
+        "false_alarm_images": 402,
+        "missed_fire_images": 179,
+        "incorrect_location_images": 1221,
+        "localized_fire_rate": 0.8715596330275229,
+        "false_alarm_rate": 0.019262098706276952,
+        "miss_rate": 0.016422018348623852,
+        "success_rate": 0.9432798237330815,
+        "balanced_success": 0.9261487671606229,
+        "mean_fire_iou": 0.755336299328472,
+        "mean_crop_count": 0.06861819326408561,
+        "mean_episode_length": 1.0686181932640857,
+        "fallback_rate": 0.03427762039660057,
+        "mean_episode_reward": 1.0809809376412125
+      },
+      "test": {
+        "images": 15884,
+        "fire_images": 5449,
+        "nonfire_images": 10435,
+        "localized_fire_images": 5221,
+        "false_alarm_images": 546,
+        "missed_fire_images": 28,
+        "incorrect_location_images": 200,
+        "localized_fire_rate": 0.9581574600844192,
+        "false_alarm_rate": 0.05232390991854336,
+        "miss_rate": 0.005138557533492384,
+        "balanced_success": 0.9529167750829379,
+        "success_rate": 0.9512717199697809,
+        "mean_fire_iou": 0.8371968754340557,
+        "mean_crop_count": 0.10186351045076807,
+        "mean_episode_length": 1.1018635104507681,
+        "fallback_rate": 0.050868798791236465,
+        "mean_episode_reward": 1.1627171238168228,
+        "meets_both_targets": false
+      },
+      "predictions_csv": "results/full/dqn_dense/seed-27_20261207T025156_415023Z/best_20261207T034059_978436Z/predictions.csv",
+      "test_metrics_json": "results/full/dqn_dense/seed-27_20261207T025156_415023Z/best_20261207T034059_978436Z/metrics.json",
+      "learning_curves": "outputs/full/dqn_dense/seed-27_20261207T025156_415023Z/learning_curves.png",
+      "training_windows": {
+        "first_8192_steps": {
+          "completed_episodes": 4182,
+          "mean_reward": 0.25398725801052136,
+          "mean_episode_length": 1.9588713534194166,
+          "mean_crop_count": 0.9588713534194165,
+          "success_rate": 0.733142037302726
+        },
+        "last_8192_steps": {
+          "completed_episodes": 7268,
+          "mean_reward": 1.129818754540439,
+          "mean_episode_length": 1.1271326362135388,
+          "mean_crop_count": 0.1271326362135388,
+          "success_rate": 0.9539075399009356
+        }
+      },
+      "localization_failures": {
+        "positive_images_with_failed_localization": 228,
+        "cached_matching_box_available_but_not_submitted": 107,
+        "no_matching_box_among_cached_view_representatives": 121
+      }
+    },
+    {
+      "experiment": "dqn_sparse",
+      "checkpoint": "outputs/full/dqn_sparse/seed-27_20261207T025557_864504Z/best.zip",
+      "validation_at_best_checkpoint": {
+        "step": 32768,
+        "images": 31770,
+        "fire_images": 10900,
+        "nonfire_images": 20870,
+        "localized_fire_images": 9461,
+        "false_alarm_images": 427,
+        "missed_fire_images": 181,
+        "incorrect_location_images": 1258,
+        "localized_fire_rate": 0.8679816513761468,
+        "false_alarm_rate": 0.020459990416866317,
+        "miss_rate": 0.016605504587155963,
+        "success_rate": 0.9412653446647781,
+        "balanced_success": 0.9237608304796402,
+        "mean_fire_iou": 0.7530925141649338,
+        "mean_crop_count": 0.7394082467736859,
+        "mean_episode_length": 1.7394082467736858,
+        "fallback_rate": 0.0437204910292729,
+        "mean_episode_reward": 1.0762983947119924
+      },
+      "test": {
+        "images": 15884,
+        "fire_images": 5449,
+        "nonfire_images": 10435,
+        "localized_fire_images": 5225,
+        "false_alarm_images": 553,
+        "missed_fire_images": 29,
+        "incorrect_location_images": 195,
+        "localized_fire_rate": 0.958891539732061,
+        "false_alarm_rate": 0.052994729276473404,
+        "miss_rate": 0.005322077445402826,
+        "balanced_success": 0.9529484052277938,
+        "success_rate": 0.9510828506673382,
+        "mean_fire_iou": 0.8379654274115359,
+        "mean_crop_count": 0.7064341475698817,
+        "mean_episode_length": 1.7064341475698817,
+        "fallback_rate": 0.048854192898514226,
+        "mean_episode_reward": 1.1680936791740115,
+        "meets_both_targets": false
+      },
+      "predictions_csv": "results/full/dqn_sparse/seed-27_20261207T025557_864504Z/best_20261207T034123_740524Z/predictions.csv",
+      "test_metrics_json": "results/full/dqn_sparse/seed-27_20261207T025557_864504Z/best_20261207T034123_740524Z/metrics.json",
+      "learning_curves": "outputs/full/dqn_sparse/seed-27_20261207T025557_864504Z/learning_curves.png",
+      "training_windows": {
+        "first_8192_steps": {
+          "completed_episodes": 3785,
+          "mean_reward": 0.2512549537648613,
+          "mean_episode_length": 2.164068692206077,
+          "mean_crop_count": 1.1640686922060766,
+          "success_rate": 0.711228533685601
+        },
+        "last_8192_steps": {
+          "completed_episodes": 3972,
+          "mean_reward": 1.0153575025176234,
+          "mean_episode_length": 2.0624370594159114,
+          "mean_crop_count": 1.0624370594159114,
+          "success_rate": 0.9244712990936556
+        }
+      },
+      "localization_failures": {
+        "positive_images_with_failed_localization": 224,
+        "cached_matching_box_available_but_not_submitted": 103,
+        "no_matching_box_among_cached_view_representatives": 121
+      }
+    },
+    {
+      "experiment": "ppo_dense",
+      "checkpoint": "outputs/full/ppo_dense/seed-27_20261207T025355_148277Z/best.zip",
+      "validation_at_best_checkpoint": {
+        "step": 32768,
+        "images": 31770,
+        "fire_images": 10900,
+        "nonfire_images": 20870,
+        "localized_fire_images": 9565,
+        "false_alarm_images": 687,
+        "missed_fire_images": 78,
+        "incorrect_location_images": 1257,
+        "localized_fire_rate": 0.8775229357798165,
+        "false_alarm_rate": 0.03291806420699569,
+        "miss_rate": 0.007155963302752293,
+        "success_rate": 0.9363550519357885,
+        "balanced_success": 0.9223024357864105,
+        "mean_fire_iou": 0.7609823280870335,
+        "mean_crop_count": 0.0,
+        "mean_episode_length": 1.0,
+        "fallback_rate": 0.0,
+        "mean_episode_reward": 1.0681145734970097
+      },
+      "test": {
+        "images": 15884,
+        "fire_images": 5449,
+        "nonfire_images": 10435,
+        "localized_fire_images": 5237,
+        "false_alarm_images": 846,
+        "missed_fire_images": 8,
+        "incorrect_location_images": 204,
+        "localized_fire_rate": 0.9610937786749862,
+        "false_alarm_rate": 0.08107331097268806,
+        "miss_rate": 0.0014681592952835382,
+        "balanced_success": 0.9400102338511491,
+        "success_rate": 0.9333920926718711,
+        "mean_fire_iou": 0.8398977795089603,
+        "mean_crop_count": 0.0,
+        "mean_episode_length": 1.0,
+        "fallback_rate": 0.0,
+        "mean_episode_reward": 1.116532359607152,
+        "meets_both_targets": false
+      },
+      "predictions_csv": "results/full/ppo_dense/seed-27_20261207T025355_148277Z/best_20261207T034139_667747Z/predictions.csv",
+      "test_metrics_json": "results/full/ppo_dense/seed-27_20261207T025355_148277Z/best_20261207T034139_667747Z/metrics.json",
+      "learning_curves": "outputs/full/ppo_dense/seed-27_20261207T025355_148277Z/learning_curves.png",
+      "training_windows": {
+        "first_8192_steps": {
+          "completed_episodes": 6336,
+          "mean_reward": 0.9835585377209564,
+          "mean_episode_length": 1.292929292929293,
+          "mean_crop_count": 0.29292929292929293,
+          "success_rate": 0.9193497474747475
+        },
+        "last_8192_steps": {
+          "completed_episodes": 8158,
+          "mean_reward": 1.1768838608727628,
+          "mean_episode_length": 1.0041676881588624,
+          "mean_crop_count": 0.004167688158862467,
+          "success_rate": 0.9622456484432459
+        }
+      },
+      "localization_failures": {
+        "positive_images_with_failed_localization": 212,
+        "cached_matching_box_available_but_not_submitted": 91,
+        "no_matching_box_among_cached_view_representatives": 121
+      }
+    },
+    {
+      "experiment": "a2c_dense",
+      "checkpoint": "outputs/full/a2c_dense/seed-27_20261207T025800_643794Z/best.zip",
+      "validation_at_best_checkpoint": {
+        "step": 24576,
+        "images": 31770,
+        "fire_images": 10900,
+        "nonfire_images": 20870,
+        "localized_fire_images": 9566,
+        "false_alarm_images": 687,
+        "missed_fire_images": 78,
+        "incorrect_location_images": 1256,
+        "localized_fire_rate": 0.8776146788990826,
+        "false_alarm_rate": 0.03291806420699569,
+        "miss_rate": 0.007155963302752293,
+        "success_rate": 0.9363865281712307,
+        "balanced_success": 0.9223483073460435,
+        "mean_fire_iou": 0.7610886380359128,
+        "mean_crop_count": 0.007396915328926661,
+        "mean_episode_length": 1.0073969153289266,
+        "fallback_rate": 0.00015738117721120554,
+        "mean_episode_reward": 1.0679385828908678
+      },
+      "test": {
+        "images": 15884,
+        "fire_images": 5449,
+        "nonfire_images": 10435,
+        "localized_fire_images": 5237,
+        "false_alarm_images": 841,
+        "missed_fire_images": 8,
+        "incorrect_location_images": 204,
+        "localized_fire_rate": 0.9610937786749862,
+        "false_alarm_rate": 0.08059415428845232,
+        "miss_rate": 0.0014681592952835382,
+        "balanced_success": 0.940249812193267,
+        "success_rate": 0.933706874842609,
+        "mean_fire_iou": 0.8398977795089603,
+        "mean_crop_count": 0.017753714429614705,
+        "mean_episode_length": 1.0177537144296147,
+        "fallback_rate": 0.0008813900780659784,
+        "mean_episode_reward": 1.1165890203978837,
+        "meets_both_targets": false
+      },
+      "predictions_csv": "results/full/a2c_dense/seed-27_20261207T025800_643794Z/best_20261207T034155_873003Z/predictions.csv",
+      "test_metrics_json": "results/full/a2c_dense/seed-27_20261207T025800_643794Z/best_20261207T034155_873003Z/metrics.json",
+      "learning_curves": "outputs/full/a2c_dense/seed-27_20261207T025800_643794Z/learning_curves.png",
+      "training_windows": {
+        "first_8192_steps": {
+          "completed_episodes": 3504,
+          "mean_reward": 0.23703642037671058,
+          "mean_episode_length": 2.3378995433789953,
+          "mean_crop_count": 1.3378995433789955,
+          "success_rate": 0.7337328767123288
+        },
+        "last_8192_steps": {
+          "completed_episodes": 5464,
+          "mean_reward": 1.0786473687774327,
+          "mean_episode_length": 1.4994509516837482,
+          "mean_crop_count": 0.49945095168374815,
+          "success_rate": 0.9434480234260615
+        }
+      },
+      "localization_failures": {
+        "positive_images_with_failed_localization": 212,
+        "cached_matching_box_available_but_not_submitted": 91,
+        "no_matching_box_among_cached_view_representatives": 121
+      }
+    }
+  ],
+  "paired_experiment_differences": [
+    {
+      "first": "dqn_dense",
+      "second": "dqn_sparse",
+      "difference_percentage_points": {
+        "localized_fire_rate": -0.07340796476418276,
+        "false_alarm_rate": -0.06708193579300428,
+        "balanced_success": -0.0031630144855854248
+      },
+      "difference_mean_crops": -0.6045706371191136
+    },
+    {
+      "first": "dqn_dense",
+      "second": "ppo_dense",
+      "difference_percentage_points": {
+        "localized_fire_rate": -0.29363185905670885,
+        "false_alarm_rate": -2.8749401054144705,
+        "balanced_success": 1.2906541231788804
+      },
+      "difference_mean_crops": 0.10186351045076807
+    },
+    {
+      "first": "dqn_dense",
+      "second": "a2c_dense",
+      "difference_percentage_points": {
+        "localized_fire_rate": -0.29363185905670885,
+        "false_alarm_rate": -2.8270244369908957,
+        "balanced_success": 1.2666962889670952
+      },
+      "difference_mean_crops": 0.08410979602115336
+    }
+  ],
+  "whole_image_yolo_reference": {
+    "description": "Same YOLO, whole image only, fixed fire confidence threshold from stage 3.",
+    "confidence": 0.25,
+    "localized_fire_images": 5226,
+    "false_alarm_images": 462,
+    "localized_fire_rate": 0.9590750596439713,
+    "false_alarm_rate": 0.04427407762338285,
+    "balanced_success": 0.9574004910102943,
+    "mean_crop_count": 0.0
+  },
+  "cache_coverage": {
+    "positive_with_matching_whole_view_candidate": 5237,
+    "positive_with_matching_candidate_in_any_cached_view": 5328
+  },
+  "examples": [
+    {
+      "case": "Crop recovered the flame",
+      "image_id": "bothFireAndSmoke_CV018119.jpg",
+      "final_outcome": "correct_fire",
+      "submitted_iou": 0.7663157894736817,
+      "full_iou": 0.3352941176470592,
+      "best_cached_representative_iou": 0.7663157894736817,
+      "crop_count": 2
+    },
+    {
+      "case": "Smoke-only false alarm",
+      "image_id": "smoke_CV002698.jpg",
+      "final_outcome": "false_alarm",
+      "submitted_iou": 0.0,
+      "full_iou": 0,
+      "best_cached_representative_iou": 0,
+      "crop_count": 0
+    },
+    {
+      "case": "Miss with no matching cached box",
+      "image_id": "bothFireAndSmoke_CV000038.jpg",
+      "final_outcome": "miss",
+      "submitted_iou": 0.0,
+      "full_iou": 0.2975206611570269,
+      "best_cached_representative_iou": 0.2975206611570269,
+      "crop_count": 2
+    },
+    {
+      "case": "Matching cached box not submitted",
+      "image_id": "bothFireAndSmoke_CV007729.jpg",
+      "final_outcome": "miss",
+      "submitted_iou": 0.0,
+      "full_iou": 0.7148846826280743,
+      "best_cached_representative_iou": 0.7148846826280743,
+      "crop_count": 2
+    }
+  ],
+  "해석": {
+    "학습_과정": "DQN Dense의 첫 구간과 마지막 구간에서 평균 보상은 0.25 → 1.13, 평균 에피소드 길이는 1.96 → 1.13스텝, 성공률은 73.31% → 95.39%였다. 보상 곡선은 각 보상 조건 안에서 해석한다.",
+    "보상_비교": "DQN Dense의 균형 성공률은 Sparse보다 -0.0032%p였고, 이미지당 확대 횟수는 0.706 → 0.102회(차이 -0.605회)였다. 오경보는 553 → 546장이었다.",
+    "목표와_참고_기준": "목표는 불꽃 위치 성공률 85% 이상과 비화재 오경보율 5% 이하다. 네 정책의 목표 충족 여부는 실험별로 기록했다. 동일 YOLO의 전체 이미지 1회 참고 기준(신뢰도 0.25)은 위치 성공률 95.91%, 오경보율 4.43%, 균형 성공률 95.74%였다.",
+    "오류_분해": "DQN Dense의 위치 실패 228장 중 121장에서는 캐시된 다섯 대표 박스 중 일치 후보가 없었다. 일치 후보가 있던 나머지 107장은 최종 제출에서 해당 후보를 놓쳤다. 이 집계는 뷰마다 보관한 대표 박스를 기준으로 한다.",
+    "해석_범위": "시드 27의 체크포인트를 동일 테스트 분할에서 평가했다. 오경보는 데이터셋의 fire 정답 라벨을 기준으로 집계했다."
+  }
+}

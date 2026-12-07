@@ -1,0 +1,114 @@
+{
+  "status": "completed",
+  "experiment": "dqn_sparse",
+  "profile": "full",
+  "seed": 27,
+  "detector_device": "0",
+  "detector_sha256": "01d1d2e53b8844a9f6484c875090f613c349a12169d50c456764868147d5eef3",
+  "train_cache": "train-a7bc7d4a1b1d4b96.jsonl",
+  "validation_cache": "val-3384222f376033d1.jsonl",
+  "train_images": 47660,
+  "validation_images": 31770,
+  "versions": {
+    "python": "3.10.21",
+    "torch": "2.14.0+cu130",
+    "gymnasium": "1.3.0",
+    "stable_baselines3": "2.9.0",
+    "ultralytics": "8.4.118"
+  },
+  "settings": {
+    "dataset": {
+      "root": "data/FASDD_CV",
+      "images": "images",
+      "labels": "annotations/YOLO_CV/labels",
+      "manifests": {
+        "train": "annotations/YOLO_CV/train.txt",
+        "val": "annotations/YOLO_CV/val.txt",
+        "test": "annotations/YOLO_CV/test.txt"
+      }
+    },
+    "detector": {
+      "weights": "weights/yolo11m_fasdd_best.pt",
+      "fire_class": 0,
+      "imgsz": 640,
+      "conf": 0.1,
+      "nms_iou": 0.7,
+      "images_per_batch": 8,
+      "half_on_cuda": true
+    },
+    "paths": {
+      "cache": "cache",
+      "outputs": "outputs",
+      "results": "results"
+    },
+    "environment": {
+      "crop_cost": 0.05,
+      "match_iou": 0.5,
+      "fallback_confidence": 0.25
+    },
+    "seed": 27,
+    "subset_seed": 1404,
+    "rl_threads": 2,
+    "profiles": {
+      "smoke": {
+        "limits": {
+          "train": 12,
+          "val": 8,
+          "test": 8
+        },
+        "steps": 64,
+        "eval_every": 32,
+        "rollout_steps": 16,
+        "batch_size": 16,
+        "dqn_warmup": 8,
+        "dqn_buffer": 256
+      },
+      "quick": {
+        "limits": {
+          "train": 1600,
+          "val": 400,
+          "test": 800
+        },
+        "steps": 8192,
+        "eval_every": 2048,
+        "rollout_steps": 128,
+        "batch_size": 32,
+        "dqn_warmup": 256,
+        "dqn_buffer": 12000
+      },
+      "full": {
+        "limits": {
+          "train": null,
+          "val": null,
+          "test": null
+        },
+        "steps": 32768,
+        "eval_every": 8192,
+        "rollout_steps": 128,
+        "batch_size": 32,
+        "dqn_warmup": 512,
+        "dqn_buffer": 40000
+      }
+    },
+    "experiments": {
+      "dqn_dense": {
+        "algorithm": "DQN",
+        "reward": "dense"
+      },
+      "dqn_sparse": {
+        "algorithm": "DQN",
+        "reward": "sparse"
+      },
+      "ppo_dense": {
+        "algorithm": "PPO",
+        "reward": "dense"
+      },
+      "a2c_dense": {
+        "algorithm": "A2C",
+        "reward": "dense"
+      }
+    }
+  },
+  "environment_steps": 32768,
+  "elapsed_seconds": 117.108
+}

@@ -1,0 +1,7 @@
+__pycache__/
+/cache/
+/data/*
+!/data/README.md
+/reproductions/
+/results/full/test_cases_seed*.png
+*.tmp

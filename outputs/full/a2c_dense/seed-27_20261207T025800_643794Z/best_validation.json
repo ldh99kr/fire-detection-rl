@@ -1,0 +1,20 @@
+{
+  "step": 24576,
+  "images": 31770,
+  "fire_images": 10900,
+  "nonfire_images": 20870,
+  "localized_fire_images": 9566,
+  "false_alarm_images": 687,
+  "missed_fire_images": 78,
+  "incorrect_location_images": 1256,
+  "localized_fire_rate": 0.8776146788990826,
+  "false_alarm_rate": 0.03291806420699569,
+  "miss_rate": 0.007155963302752293,
+  "success_rate": 0.9363865281712307,
+  "balanced_success": 0.9223483073460435,
+  "mean_fire_iou": 0.7610886380359128,
+  "mean_crop_count": 0.007396915328926661,
+  "mean_episode_length": 1.0073969153289266,
+  "fallback_rate": 0.00015738117721120554,
+  "mean_episode_reward": 1.0679385828908678
+}

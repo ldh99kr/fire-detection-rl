@@ -1,0 +1,93 @@
+{
+  "dataset": {
+    "root": "data/FASDD_CV",
+    "images": "images",
+    "labels": "annotations/YOLO_CV/labels",
+    "manifests": {
+      "train": "annotations/YOLO_CV/train.txt",
+      "val": "annotations/YOLO_CV/val.txt",
+      "test": "annotations/YOLO_CV/test.txt"
+    }
+  },
+  "detector": {
+    "weights": "weights/yolo11m_fasdd_best.pt",
+    "fire_class": 0,
+    "imgsz": 640,
+    "conf": 0.1,
+    "nms_iou": 0.7,
+    "images_per_batch": 8,
+    "half_on_cuda": true
+  },
+  "paths": {
+    "cache": "cache",
+    "outputs": "outputs",
+    "results": "results"
+  },
+  "environment": {
+    "crop_cost": 0.05,
+    "match_iou": 0.5,
+    "fallback_confidence": 0.25
+  },
+  "seed": 27,
+  "subset_seed": 1404,
+  "rl_threads": 2,
+  "profiles": {
+    "smoke": {
+      "limits": {
+        "train": 12,
+        "val": 8,
+        "test": 8
+      },
+      "steps": 64,
+      "eval_every": 32,
+      "rollout_steps": 16,
+      "batch_size": 16,
+      "dqn_warmup": 8,
+      "dqn_buffer": 256
+    },
+    "quick": {
+      "limits": {
+        "train": 1600,
+        "val": 400,
+        "test": 800
+      },
+      "steps": 8192,
+      "eval_every": 2048,
+      "rollout_steps": 128,
+      "batch_size": 32,
+      "dqn_warmup": 256,
+      "dqn_buffer": 12000
+    },
+    "full": {
+      "limits": {
+        "train": null,
+        "val": null,
+        "test": null
+      },
+      "steps": 32768,
+      "eval_every": 8192,
+      "rollout_steps": 128,
+      "batch_size": 32,
+      "dqn_warmup": 512,
+      "dqn_buffer": 40000
+    }
+  },
+  "experiments": {
+    "dqn_dense": {
+      "algorithm": "DQN",
+      "reward": "dense"
+    },
+    "dqn_sparse": {
+      "algorithm": "DQN",
+      "reward": "sparse"
+    },
+    "ppo_dense": {
+      "algorithm": "PPO",
+      "reward": "dense"
+    },
+    "a2c_dense": {
+      "algorithm": "A2C",
+      "reward": "dense"
+    }
+  }
+}

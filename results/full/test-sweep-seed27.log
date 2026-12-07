@@ -1,0 +1,102 @@
+Test started UTC 2026-12-07T03:11:09.914821+00:00
+Fixed FASDD_CV full test: 15884 images. Seed 27 checkpoints selected on validation.
+Predeclared project comparison targets: localized fire rate >= 0.85 and false alarm rate <= 0.05.
+=== Full test dqn_dense ===
+Building test cache for 15,884 images on 0
+  8/15,884 images, 6.2s, 1.29 images/s
+  208/15,884 images, 31.3s, 6.65 images/s
+  408/15,884 images, 55.7s, 7.32 images/s
+  608/15,884 images, 79.5s, 7.65 images/s
+  808/15,884 images, 104.5s, 7.73 images/s
+  1,008/15,884 images, 129.2s, 7.80 images/s
+  1,208/15,884 images, 153.0s, 7.90 images/s
+  1,408/15,884 images, 176.5s, 7.98 images/s
+  1,608/15,884 images, 200.9s, 8.00 images/s
+  1,808/15,884 images, 224.6s, 8.05 images/s
+  2,008/15,884 images, 248.5s, 8.08 images/s
+  2,208/15,884 images, 273.1s, 8.09 images/s
+  2,408/15,884 images, 296.2s, 8.13 images/s
+  2,608/15,884 images, 317.1s, 8.22 images/s
+  2,808/15,884 images, 339.2s, 8.28 images/s
+  3,008/15,884 images, 360.5s, 8.34 images/s
+  3,208/15,884 images, 383.5s, 8.37 images/s
+  3,408/15,884 images, 405.5s, 8.40 images/s
+  3,608/15,884 images, 427.7s, 8.44 images/s
+  3,808/15,884 images, 450.1s, 8.46 images/s
+  4,008/15,884 images, 472.9s, 8.47 images/s
+  4,208/15,884 images, 494.7s, 8.51 images/s
+  4,408/15,884 images, 517.3s, 8.52 images/s
+  4,608/15,884 images, 539.3s, 8.54 images/s
+  4,808/15,884 images, 560.3s, 8.58 images/s
+  5,008/15,884 images, 581.6s, 8.61 images/s
+  5,208/15,884 images, 603.1s, 8.64 images/s
+  5,408/15,884 images, 622.8s, 8.68 images/s
+  5,608/15,884 images, 645.9s, 8.68 images/s
+  5,808/15,884 images, 666.2s, 8.72 images/s
+  6,008/15,884 images, 686.7s, 8.75 images/s
+  6,208/15,884 images, 708.9s, 8.76 images/s
+  6,408/15,884 images, 731.7s, 8.76 images/s
+  6,608/15,884 images, 752.3s, 8.78 images/s
+  6,808/15,884 images, 772.9s, 8.81 images/s
+  7,008/15,884 images, 794.4s, 8.82 images/s
+  7,208/15,884 images, 814.9s, 8.85 images/s
+  7,408/15,884 images, 836.0s, 8.86 images/s
+  7,608/15,884 images, 856.4s, 8.88 images/s
+  7,808/15,884 images, 876.9s, 8.90 images/s
+  8,008/15,884 images, 897.3s, 8.92 images/s
+  8,208/15,884 images, 918.5s, 8.94 images/s
+  8,408/15,884 images, 940.4s, 8.94 images/s
+  8,608/15,884 images, 961.9s, 8.95 images/s
+  8,808/15,884 images, 982.2s, 8.97 images/s
+  9,008/15,884 images, 1003.9s, 8.97 images/s
+  9,208/15,884 images, 1024.7s, 8.99 images/s
+  9,408/15,884 images, 1046.4s, 8.99 images/s
+  9,608/15,884 images, 1067.8s, 9.00 images/s
+  9,808/15,884 images, 1088.9s, 9.01 images/s
+  10,008/15,884 images, 1111.0s, 9.01 images/s
+  10,208/15,884 images, 1134.6s, 9.00 images/s
+  10,408/15,884 images, 1157.4s, 8.99 images/s
+  10,608/15,884 images, 1179.7s, 8.99 images/s
+  10,808/15,884 images, 1201.7s, 8.99 images/s
+  11,008/15,884 images, 1225.8s, 8.98 images/s
+  11,208/15,884 images, 1249.0s, 8.97 images/s
+  11,408/15,884 images, 1272.0s, 8.97 images/s
+  11,608/15,884 images, 1294.7s, 8.97 images/s
+  11,808/15,884 images, 1317.9s, 8.96 images/s
+  12,008/15,884 images, 1342.2s, 8.95 images/s
+  12,208/15,884 images, 1365.5s, 8.94 images/s
+  12,408/15,884 images, 1387.7s, 8.94 images/s
+  12,608/15,884 images, 1411.6s, 8.93 images/s
+  12,808/15,884 images, 1432.8s, 8.94 images/s
+  13,008/15,884 images, 1453.7s, 8.95 images/s
+  13,208/15,884 images, 1474.0s, 8.96 images/s
+  13,408/15,884 images, 1495.4s, 8.97 images/s
+  13,608/15,884 images, 1515.7s, 8.98 images/s
+  13,808/15,884 images, 1536.0s, 8.99 images/s
+  14,008/15,884 images, 1558.0s, 8.99 images/s
+  14,208/15,884 images, 1577.9s, 9.00 images/s
+  14,408/15,884 images, 1600.0s, 9.00 images/s
+  14,608/15,884 images, 1622.8s, 9.00 images/s
+  14,808/15,884 images, 1645.7s, 9.00 images/s
+  15,008/15,884 images, 1668.9s, 8.99 images/s
+  15,208/15,884 images, 1691.8s, 8.99 images/s
+  15,408/15,884 images, 1714.5s, 8.99 images/s
+  15,608/15,884 images, 1737.5s, 8.98 images/s
+  15,808/15,884 images, 1760.1s, 8.98 images/s
+  15,884/15,884 images, 1770.3s, 8.97 images/s
+test: 15,884 cases from cache/test-25a5978500c1e7f6.jsonl
+test n=15,884, localized=0.958, false_alarm=0.052, balanced=0.953
+Results: results/full/dqn_dense/seed-27_20261207T025156_415023Z/best_20261207T034059_978436Z
+=== Full test dqn_sparse ===
+test: 15,884 cases from cache/test-25a5978500c1e7f6.jsonl
+test n=15,884, localized=0.959, false_alarm=0.053, balanced=0.953
+Results: results/full/dqn_sparse/seed-27_20261207T025557_864504Z/best_20261207T034123_740524Z
+=== Full test ppo_dense ===
+test: 15,884 cases from cache/test-25a5978500c1e7f6.jsonl
+test n=15,884, localized=0.961, false_alarm=0.081, balanced=0.940
+Results: results/full/ppo_dense/seed-27_20261207T025355_148277Z/best_20261207T034139_667747Z
+=== Full test a2c_dense ===
+test: 15,884 cases from cache/test-25a5978500c1e7f6.jsonl
+test n=15,884, localized=0.961, false_alarm=0.081, balanced=0.940
+Results: results/full/a2c_dense/seed-27_20261207T025800_643794Z/best_20261207T034155_873003Z
+All four full test evaluations completed.
