@@ -1,0 +1,14 @@
+workspace
+- config
+- dataset
+- docs
+-- 01_research : 연구와 관련된 모든 정보, 지식, 자료, 참고문헌 등을 찾아서 정리
+-- 02_spec : (기억 안남)
+-- 03_plan : 연구 계획을 정리. 여기에 ai와 json 파일로 대화를 나눈 파일이 존재
+-- 04_analysis : 연구 내용을 분석
+-- 05_report : 연구 보고서
+-- 06_future_works : 추가/앞으로 진행하면 좋을 연구
+- outputs
+- results
+- scripts
+...
